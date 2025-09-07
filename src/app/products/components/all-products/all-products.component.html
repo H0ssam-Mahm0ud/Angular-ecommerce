@@ -1,0 +1,20 @@
+<div class="box mt-5">
+
+    <div class="my-2 w-25">
+        <app-select [data]="categories" [title]="'All Categories : '"
+            (selectedValue)="filterCategory($event)"></app-select>
+    </div>
+
+    <div class="row" *ngIf="!loading">
+        @for(prod of products; track prod.id){
+        <div class="col-md-6 col-sm-12 col-lg-3">
+            <app-product [data]="prod" (item)="addToCart($event)"></app-product>
+        </div>
+        }
+    </div>
+
+
+    <div *ngIf="loading" class="text-center w-100">
+        <app-spinner></app-spinner>
+    </div>
+</div>
